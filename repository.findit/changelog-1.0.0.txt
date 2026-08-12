@@ -1,7 +1,0 @@
-Find It Repository 1.0.0
-
-- First public repository release.
-- Provides Find It video add-on 1.2.1.
-- Provides Find It skin preview 0.2.0.
-- Enables automatic update discovery inside Kodi.
-

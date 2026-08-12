@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addons>
-    <addon id="plugin.video.findit" name="Find It" version="1.2.1" provider-name="Find It contributors">
+    <addon id="plugin.video.findit" name="Find It" version="1.2.2" provider-name="Find It contributors">
         <requires>
             <import addon="xbmc.python" version="3.0.0" />
         </requires>
@@ -19,7 +19,7 @@
             </assets>
         </extension>
     </addon>
-    <addon id="repository.findit" name="Find It Repository" version="1.0.0" provider-name="Find It contributors">
+    <addon id="repository.findit" name="Find It Repository" version="1.0.1" provider-name="Find It contributors">
         <extension point="xbmc.addon.repository" name="Find It Repository">
             <dir minversion="19.0.0">
                 <info compressed="false">https://raw.githubusercontent.com/Find-it-Media/find-it-kodi-repository/main/addons.xml</info>
@@ -41,7 +41,7 @@
             </assets>
         </extension>
     </addon>
-    <addon id="skin.findit" version="0.2.0" name="Find It" provider-name="Find It contributors; Estuary contributors">
+    <addon id="skin.findit" version="0.2.1" name="Find It" provider-name="Find It contributors; Estuary contributors">
         <requires>
             <import addon="xbmc.gui" version="5.17.0" />
         </requires>

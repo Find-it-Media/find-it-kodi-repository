@@ -7,7 +7,7 @@
 <p align="center"><strong>One small install. The video add-on, cinematic skin, and future updates arrive directly inside Kodi.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.0.zip"><strong>Download the Find It Repository</strong></a>
+  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.1.zip"><strong>Download the Find It Repository</strong></a>
   ·
   <a href="https://github.com/Find-it-Media/find-it-kodi-video-plugin">Video add-on</a>
   ·
@@ -18,7 +18,7 @@
 
 ## Install in Kodi
 
-1. Download [`repository.findit-1.0.0.zip`](https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.0.zip). Do not extract it.
+1. Download [`repository.findit-1.0.1.zip`](https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.1.zip). Do not extract it.
 2. In Kodi, open **Settings → System → Add-ons** and enable **Unknown sources**.
 3. Open **Add-ons → Install from zip file** and select the downloaded ZIP.
 4. Choose **Install from repository → Find It Repository**.
@@ -30,9 +30,9 @@ That is the only bootstrap download you need. Kodi will check this repository fo
 
 | Component | Channel | What it adds |
 | --- | --- | --- |
-| [Find It video add-on](https://github.com/Find-it-Media/find-it-kodi-video-plugin) | Stable `1.2.1` | Multi-manifest discovery, search, direct authorised playback, Trakt progress, and library export |
-| [Find It skin](https://github.com/Find-it-Media/find-it-kodi-skin) | Preview `0.2.0` | A black, cinematic, remote-first interface with artwork walls and dedicated media views |
-| Find It Repository | Stable `1.0.0` | Update discovery and installation inside Kodi |
+| [Find It video add-on](https://github.com/Find-it-Media/find-it-kodi-video-plugin) | Stable `1.2.2` | Multi-manifest discovery, search, direct authorised playback, Trakt progress, and library export |
+| [Find It skin](https://github.com/Find-it-Media/find-it-kodi-skin) | Preview `0.2.1` | A black, cinematic, remote-first interface with artwork walls and dedicated media views |
+| Find It Repository | Stable `1.0.1` | Update discovery and installation inside Kodi |
 
 ## Trust and transparency
 
