@@ -1,0 +1,5 @@
+Find It Skin 0.2.1 preview
+
+- Unifies Kodi and GitHub branding around the flat crimson Find It mark.
+- Replaces compatibility fanart with the obsidian cinematic hero.
+- Removes the final legacy blue/orange logo duplicate.
