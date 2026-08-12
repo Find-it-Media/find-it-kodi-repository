@@ -7,7 +7,7 @@
 <p align="center"><strong>One small install. The video add-on, cinematic skin, and future updates arrive directly inside Kodi.</strong></p>
 
 <p align="center">
-  <a href="repository.findit/repository.findit-1.0.0.zip"><strong>Download the Find It Repository</strong></a>
+  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.0.zip"><strong>Download the Find It Repository</strong></a>
   ·
   <a href="https://github.com/Find-it-Media/find-it-kodi-video-plugin">Video add-on</a>
   ·
@@ -18,7 +18,7 @@
 
 ## Install in Kodi
 
-1. Download [`repository.findit-1.0.0.zip`](repository.findit/repository.findit-1.0.0.zip). Do not extract it.
+1. Download [`repository.findit-1.0.0.zip`](https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.0.zip). Do not extract it.
 2. In Kodi, open **Settings → System → Add-ons** and enable **Unknown sources**.
 3. Open **Add-ons → Install from zip file** and select the downloaded ZIP.
 4. Choose **Install from repository → Find It Repository**.
@@ -55,4 +55,3 @@ The generator creates a deterministic bootstrap ZIP, the Kodi index, its checksu
 ## Licence
 
 Repository tooling and metadata are MIT licensed. Distributed add-ons retain their own licences and attribution.
-
