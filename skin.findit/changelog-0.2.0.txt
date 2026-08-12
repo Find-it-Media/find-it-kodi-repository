@@ -1,0 +1,6 @@
+Find It Skin 0.2.0 preview
+
+- Original obsidian and crimson home experience.
+- Dedicated Shows, Movies, Lists, Search, Details, Settings, and wall views.
+- Remote-first focus treatment, rounded media, and reusable shelves.
+

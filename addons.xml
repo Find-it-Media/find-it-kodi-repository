@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addons>
+    <addon id="plugin.video.findit" name="Find It" version="1.2.1" provider-name="Find It contributors">
+        <requires>
+            <import addon="xbmc.python" version="3.0.0" />
+        </requires>
+        <extension point="xbmc.python.pluginsource" library="addon.py">
+            <provides>video</provides>
+        </extension>
+        <extension point="xbmc.service" library="service.py" />
+        <extension point="xbmc.addon.metadata">
+            <summary lang="en_GB">Manifest-driven metadata discovery for Kodi</summary>
+            <description lang="en_GB">Explore metadata from up to three Stremio-compatible manifests and optionally play authorised direct streams.</description>
+            <platform>all</platform>
+            <license>MIT</license>
+            <assets>
+                <icon>resources/media/icon.png</icon>
+                <fanart>resources/media/fanart.jpg</fanart>
+            </assets>
+        </extension>
+    </addon>
+    <addon id="repository.findit" name="Find It Repository" version="1.0.0" provider-name="Find It contributors">
+        <extension point="xbmc.addon.repository" name="Find It Repository">
+            <dir minversion="19.0.0">
+                <info compressed="false">https://raw.githubusercontent.com/Find-it-Media/find-it-kodi-repository/main/addons.xml</info>
+                <checksum>https://raw.githubusercontent.com/Find-it-Media/find-it-kodi-repository/main/addons.xml.md5</checksum>
+                <datadir zip="true">https://raw.githubusercontent.com/Find-it-Media/find-it-kodi-repository/main/</datadir>
+                <hashes>false</hashes>
+            </dir>
+        </extension>
+        <extension point="xbmc.addon.metadata">
+            <summary lang="en_GB">Automatic updates for the Find It Kodi experience</summary>
+            <description lang="en_GB">Install and keep the Find It video add-on and cinematic skin up to date from one trusted source.</description>
+            <disclaimer lang="en_GB">Find It is independent community software. Use only manifests and streams you are authorised to access.</disclaimer>
+            <platform>all</platform>
+            <license>MIT</license>
+            <source>https://github.com/Find-it-Media/find-it-kodi-repository</source>
+            <assets>
+                <icon>icon.png</icon>
+                <fanart>fanart.jpg</fanart>
+            </assets>
+        </extension>
+    </addon>
+    <addon id="skin.findit" version="0.2.0" name="Find It" provider-name="Find It contributors; Estuary contributors">
+        <requires>
+            <import addon="xbmc.gui" version="5.17.0" />
+        </requires>
+        <extension point="xbmc.gui.skin" debugging="false">
+            <res width="1920" height="1440" aspect="4:3" default="false" folder="xml" />
+            <res width="1920" height="1280" aspect="3:2" default="false" folder="xml" />
+            <res width="1920" height="1200" aspect="16:10" default="false" folder="xml" />
+            <res width="2040" height="1080" aspect="17:9" default="false" folder="xml" />
+            <res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+            <res width="2560" height="1080" aspect="21:9" default="false" folder="xml" />
+            <res width="2338" height="1080" aspect="19.5:9" default="false" folder="xml" />
+            <res width="2160" height="1080" aspect="18:9" default="false" folder="xml" />
+        </extension>
+        <extension point="xbmc.addon.metadata">
+            <summary lang="en_GB">An obsidian and crimson cinematic Kodi skin for Find It</summary>
+            <description lang="en_GB">An original remote-first television interface with top navigation, a featured spotlight, reusable media shelves, restrained metadata, and first-class integration with plugin.video.findit.</description>
+            <disclaimer lang="en_GB">Find It is an independent community skin and is not affiliated with Kodi, Netflix, Stremio, or Trakt.</disclaimer>
+            <platform>all</platform>
+            <license>GPL-2.0-only; inherited artwork CC-BY-SA-4.0</license>
+            <source>https://github.com/Find-it-Media/find-it-kodi-skin</source>
+            <assets>
+                <icon>media/findit-mark-v2.png</icon>
+                <fanart>media/findit-hero-v2.png</fanart>
+            </assets>
+        </extension>
+    </addon>
+</addons>

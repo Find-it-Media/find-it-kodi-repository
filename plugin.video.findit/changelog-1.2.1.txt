@@ -1,0 +1,6 @@
+Find It 1.2.1
+
+- New cinematic artwork aligned with the Find It skin.
+- Multiple Stremio-compatible manifests with direct authorised playback.
+- Browse, search, wall layouts, Trakt progress, and library export tools.
+
