@@ -1,6 +1,0 @@
-Find It Skin 0.2.5
-
-- Keeps visual baselines and development documentation outside the Kodi ZIP.
-- Keeps the full MORE OPTIONS label visible on the Details action row.
-- Includes large-text and enhanced-contrast appearance modes.
-- Retains the 1080p, 4K, populated-profile, and upgrade acceptance results.

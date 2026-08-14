@@ -14,7 +14,7 @@ from xml.etree import ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ADDONS = ("plugin.video.findit", "repository.findit", "skin.findit")
+ADDONS = ("plugin.video.findit", "repository.findit", "service.tvtunes", "skin.findit")
 ZIP_TIMESTAMP = (2026, 1, 1, 0, 0, 0)
 
 

@@ -4,10 +4,10 @@
 
 <h1 align="center">Find It for Kodi</h1>
 
-<p align="center"><strong>One small install. The video add-on, cinematic skin, and future updates arrive directly inside Kodi.</strong></p>
+<p align="center"><strong>One small install. Find It, its cinematic skin, TVTunes, and future updates arrive directly inside Kodi.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.2.zip"><strong>Download the Find It Repository</strong></a>
+  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.1.0.zip"><strong>Download the Find It Repository</strong></a>
   ·
   <a href="https://github.com/Find-it-Media/find-it-kodi-video-plugin">Video add-on</a>
   ·
@@ -18,7 +18,7 @@
 
 ## Install in Kodi
 
-1. Download [`repository.findit-1.0.2.zip`](https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.2.zip). Do not extract it.
+1. Download [`repository.findit-1.1.0.zip`](https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.1.0.zip). Do not extract it.
 2. In Kodi, open **Settings → System → Add-ons** and enable **Unknown sources**.
 3. Open **Add-ons → Install from zip file** and select the downloaded ZIP.
 4. Choose **Install from repository → Find It Repository**.
@@ -30,13 +30,39 @@ That is the only bootstrap download you need. Kodi will check this repository fo
 
 | Component | Channel | What it adds |
 | --- | --- | --- |
-| [Find It video add-on](https://github.com/Find-it-Media/find-it-kodi-video-plugin) | Stable `1.2.5` | Multi-manifest discovery, search, direct authorised playback, Trakt progress, library export, and opt-in enrichment |
-| [Find It skin](https://github.com/Find-it-Media/find-it-kodi-skin) | Preview `0.2.5` | A black, cinematic, remote-first interface with artwork walls, accessibility modes, and dedicated media views |
-| Find It Repository | Stable `1.0.2` | Kodi 21 update discovery and installation inside Kodi |
+| [Find It video add-on](https://github.com/Find-it-Media/find-it-kodi-video-plugin) | Stable `1.3.0` | Multi-manifest discovery, direct authorised playback, library export, enrichment, and a curated integrations hub |
+| [Find It skin](https://github.com/Find-it-Media/find-it-kodi-skin) | Preview `0.3.0` | A black, cinematic interface with artwork walls, accessibility modes, media views, and first-class Live TV |
+| Find It Repository | Stable `1.1.0` | Kodi 21 update discovery, integrity metadata, and upstream integration auditing |
+| [TVTunes](https://github.com/latts9923/service.tvtunes) | Upstream `2.1.5` | Optional theme audio and video while browsing a compatible local Kodi library |
+
+## Recommended integrations
+
+Find It now exposes an **Integrations** screen and the skin has a dedicated
+**Live TV** destination. The recommended set is deliberately small:
+
+- **IPTV Simple Client** (`pvr.iptvsimple`) comes from Kodi's official,
+  platform-specific repository and adds M3U/XMLTV Live TV. Find It never
+  replaces or repackages its native binaries.
+- **Trakt** (`script.trakt`) comes from Kodi's official repository and is the
+  recommended scrobbler. Find It's local resume data remains available for its
+  Continue Watching shelves; the old built-in Trakt client is retained only as
+  an opt-in compatibility path.
+- **TVTunes** (`service.tvtunes`) is mirrored byte-for-byte from Latts' Omega
+  repository because it is not in Kodi's official feed. Its package, original
+  GPL-2.0 licence, provider identity, artwork, and source link are unchanged.
+
+The versioned [`integration-catalog.json`](integration-catalog.json) records
+origin and tested Kodi/version data. A weekly audit detects upstream changes;
+maintainers can verify or refresh the catalogue with:
+
+```bash
+python3 tools/refresh_integrations.py --check-upstream
+python3 tools/refresh_integrations.py --refresh
+```
 
 ## Trust and transparency
 
-- The repository index, packages, checksums, and build tool are visible in this repository.
+- The repository index, packages, integration provenance, checksums, and build tool are visible in this repository.
 - `SHA256SUMS` records the exact package digest for manual verification.
 - GitHub Actions verifies that every indexed package matches its add-on ID and version.
 - The repository is served over HTTPS. Kodi's repository protocol uses `addons.xml.md5` to detect index changes.

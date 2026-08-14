@@ -1,0 +1,31 @@
+{
+  "integrations": {
+    "pvr.iptvsimple": {
+      "distribution": "kodi_official",
+      "name": "IPTV Simple Client",
+      "source": "https://github.com/kodi-pvr/pvr.iptvsimple",
+      "upstream_index": "https://mirrors.kodi.tv/addons/omega/addons.xml.gz",
+      "verified_kodi": "21",
+      "verified_version": "21.11.0"
+    },
+    "script.trakt": {
+      "distribution": "kodi_official",
+      "name": "Trakt",
+      "source": "https://github.com/razzeee/script.trakt",
+      "upstream_index": "https://mirrors.kodi.tv/addons/omega/addons.xml.gz",
+      "verified_kodi": "21",
+      "verified_version": "3.9.0"
+    },
+    "service.tvtunes": {
+      "distribution": "findit_mirror",
+      "name": "TVTunes",
+      "package_base": "https://holybid.com/kodi/lattsrepo/master/omega",
+      "source": "https://github.com/latts9923/service.tvtunes",
+      "upstream_index": "https://holybid.com/kodi/lattsrepo/master/omega/addons.xml",
+      "upstream_repository": "https://holybid.com/kodi/lattsrepo/master/repository.lattsrepo/repository.lattsrepo-4.0.3.zip",
+      "verified_kodi": "21",
+      "verified_version": "2.1.5"
+    }
+  },
+  "schema": 1
+}

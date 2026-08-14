@@ -1,0 +1,7 @@
+Find It 1.3.0
+
+- Adds an Integrations hub for IPTV Simple Client, official Trakt, and TVTunes.
+- Uses Kodi's own install/configure flow and validates every requested add-on
+  against a bundled allowlist.
+- Recommends official Trakt while keeping local Continue Watching independent.
+- Retains the built-in Trakt scrobbler only as a disabled legacy option.
