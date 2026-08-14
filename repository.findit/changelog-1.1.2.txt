@@ -1,0 +1,4 @@
+Find It Repository 1.1.2
+
+- Published Find It Skin 0.3.2 with channel-first, EPG-aware Live TV rails.
+- Retained the single-install Kodi update feed and reviewed integration catalogue.

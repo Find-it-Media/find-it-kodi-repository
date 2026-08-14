@@ -15,10 +15,10 @@
   },
   "repository.findit": {
     "channel": "stable",
-    "sha256": "a5039d365c6528f78d534fbb9ecd1432fda95925b6892d923fc3e64aa8b82c1a",
+    "sha256": "cb4a724dbfe379716951d3bea2a114ca743fd71666d5c1622686bc1288d8e1ef",
     "source": "Find-it-Media/find-it-kodi-repository",
-    "tag": "v1.1.1",
-    "version": "1.1.1"
+    "tag": "v1.1.2",
+    "version": "1.1.2"
   },
   "service.tvtunes": {
     "channel": "upstream",
@@ -29,9 +29,9 @@
   },
   "skin.findit": {
     "channel": "preview",
-    "sha256": "bf20890cde4a5634318dc7ef7d9def0d3c5ba34f1c33de9081b8352103966477",
+    "sha256": "31c50b583dbba1b1fc4250b9e0ce046e8dad3535e8dcc9a4b34e43a33729351f",
     "source": "Find-it-Media/find-it-kodi-skin",
-    "tag": "v0.3.1",
-    "version": "0.3.1"
+    "tag": "v0.3.2",
+    "version": "0.3.2"
   }
 }

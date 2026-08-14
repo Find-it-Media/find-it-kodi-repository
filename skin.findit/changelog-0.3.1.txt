@@ -1,6 +1,0 @@
-Find It Skin 0.3.1
-
-- Adds TheIntroDB to the Live TV playback-tools row.
-- Rebalances the row into four equal, safe-area-aligned remote cards.
-- Keeps installation, configuration, and privacy controls owned by the
-  third-party add-on.
