@@ -1,0 +1,16 @@
+{
+  "plugin.video.findit": {
+    "1.2.3": "e127b95f95b8d0cd9808c7f5f6a881da42c90f6ef03fd47f37ede588e8b07c58",
+    "1.2.4": "d7d9fbbfdcb5eee2709cb74b1a8de6eee3d43a1250f5a6f9a4161f012bf1b2d5",
+    "1.2.5": "0d235dd945ed8f1137f145ae42db961d9d51b13389863e283c1d43334b1bdeb2"
+  },
+  "repository.findit": {
+    "1.0.2": "5e7050d0a2835fbac8b0a3fbbb57901a95b4fd6735729ab62ef3ca6fa73e6ec7"
+  },
+  "skin.findit": {
+    "0.2.2": "336307969b6f5330a79da9a18ccf90cc76599e6eccae4a2a169696ff7517e614",
+    "0.2.3": "ae9a99937336f6ee2ab539fc993b3534c2374a7fbe954750749bc78b9d873d9d",
+    "0.2.4": "e1efa13dbcb477af0c7dc1f61b3777d436ab315880f46d84689ce3c1461f2e54",
+    "0.2.5": "bb52923b30f7cb9f57751ed6cad869ce0b50d15120b1932f7e5e6da8db05729f"
+  }
+}

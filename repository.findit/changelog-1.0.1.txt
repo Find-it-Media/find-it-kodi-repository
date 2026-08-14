@@ -1,6 +1,0 @@
-Find It Repository 1.0.1
-
-- Unifies repository branding around the flat crimson Find It mark.
-- Updates the video add-on to 1.2.2.
-- Updates the skin preview to 0.2.1.
-

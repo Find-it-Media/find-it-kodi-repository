@@ -1,8 +1,10 @@
 import hashlib
+import json
 import subprocess
 import unittest
 import zipfile
 from pathlib import Path
+from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
 
 
@@ -12,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 class RepositoryTests(unittest.TestCase):
     def test_generated_files_are_current(self):
         subprocess.run(["python3", "tools/build_repository.py", "--check"], cwd=ROOT, check=True)
+
+    def test_local_documentation_links_are_valid(self):
+        subprocess.run(["python3", "tools/check_markdown_links.py"], cwd=ROOT, check=True)
 
     def test_checksum_matches_index(self):
         expected = hashlib.md5((ROOT / "addons.xml").read_bytes()).hexdigest()
@@ -32,7 +37,36 @@ class RepositoryTests(unittest.TestCase):
                 self.assertEqual(addon_id, packaged.get("id"))
                 self.assertEqual(version, packaged.get("version"))
 
+    def test_release_matrix_and_immutable_history_match_packages(self):
+        matrix = json.loads((ROOT / "release-matrix.json").read_text(encoding="utf-8"))
+        history = json.loads((ROOT / "release-history.json").read_text(encoding="utf-8"))
+        for addon_id, entry in matrix.items():
+            package = ROOT / addon_id / f"{addon_id}-{entry['version']}.zip"
+            digest = hashlib.sha256(package.read_bytes()).hexdigest()
+            self.assertEqual(entry["sha256"], digest)
+            self.assertEqual(history[addon_id][entry["version"]], digest)
+
+    def test_bootstrap_urls_map_to_committed_feed_files(self):
+        addon = ET.parse(ROOT / "repository.findit" / "addon.xml").getroot()
+        directory = addon.find("./extension[@point='xbmc.addon.repository']/dir")
+        self.assertEqual("21.0.0", directory.attrib["minversion"])
+        expected = {"info": "addons.xml", "checksum": "addons.xml.md5"}
+        for tag, filename in expected.items():
+            url = directory.findtext(tag)
+            self.assertEqual(filename, Path(urlparse(url).path).name)
+            self.assertTrue((ROOT / filename).is_file())
+        datadir = directory.findtext("datadir")
+        self.assertTrue(datadir.endswith("/main/"))
+
+    def test_every_declared_artwork_path_is_published(self):
+        root = ET.parse(ROOT / "addons.xml").getroot()
+        for addon in root.findall("addon"):
+            addon_id = addon.get("id")
+            assets = addon.find("./extension[@point='xbmc.addon.metadata']/assets")
+            for kind in ("icon", "fanart"):
+                relative = assets.findtext(kind)
+                self.assertTrue((ROOT / addon_id / relative).is_file(), (addon_id, relative))
+
 
 if __name__ == "__main__":
     unittest.main()
-

@@ -1,0 +1,5 @@
+Find It Repository 1.0.2
+
+- Sets Kodi 21 (Omega) as the supported minimum runtime.
+- Updates the video add-on to 1.2.3.
+- Updates the skin preview to 0.2.2.
