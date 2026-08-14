@@ -4,9 +4,11 @@
 
 `integration-catalog.json` is the authority for optional third-party add-ons.
 Kodi-official add-ons remain in Kodi's platform-aware repository and are never
-copied here. `service.tvtunes` is the sole approved mirror: the updater reads
-Latts' Kodi 21 index, validates the ZIP's add-on ID/version, preserves immutable
-version hashes, and republishes the exact upstream bytes.
+copied here. `service.tvtunes` and `plugin.video.tidb` are approved mirrors: the
+updater reads their upstream indexes, validates each ZIP's add-on ID/version,
+preserves immutable version hashes, and republishes the exact upstream bytes.
+TheIntroDB's analytics default and source/licence links must be reviewed and
+documented with every update.
 
 Before every Find It repository release, run:
 

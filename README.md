@@ -4,10 +4,10 @@
 
 <h1 align="center">Find It for Kodi</h1>
 
-<p align="center"><strong>One small install. Find It, its cinematic skin, TVTunes, and future updates arrive directly inside Kodi.</strong></p>
+<p align="center"><strong>One small install. Find It, its cinematic skin, playback tools, and future updates arrive directly inside Kodi.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.1.0.zip"><strong>Download the Find It Repository</strong></a>
+  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.1.1.zip"><strong>Download the Find It Repository</strong></a>
   ·
   <a href="https://github.com/Find-it-Media/find-it-kodi-video-plugin">Video add-on</a>
   ·
@@ -18,7 +18,7 @@
 
 ## Install in Kodi
 
-1. Download [`repository.findit-1.1.0.zip`](https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.1.0.zip). Do not extract it.
+1. Download [`repository.findit-1.1.1.zip`](https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.1.1.zip). Do not extract it.
 2. In Kodi, open **Settings → System → Add-ons** and enable **Unknown sources**.
 3. Open **Add-ons → Install from zip file** and select the downloaded ZIP.
 4. Choose **Install from repository → Find It Repository**.
@@ -30,10 +30,11 @@ That is the only bootstrap download you need. Kodi will check this repository fo
 
 | Component | Channel | What it adds |
 | --- | --- | --- |
-| [Find It video add-on](https://github.com/Find-it-Media/find-it-kodi-video-plugin) | Stable `1.3.0` | Multi-manifest discovery, direct authorised playback, library export, enrichment, and a curated integrations hub |
-| [Find It skin](https://github.com/Find-it-Media/find-it-kodi-skin) | Preview `0.3.0` | A black, cinematic interface with artwork walls, accessibility modes, media views, and first-class Live TV |
-| Find It Repository | Stable `1.1.0` | Kodi 21 update discovery, integrity metadata, and upstream integration auditing |
+| [Find It video add-on](https://github.com/Find-it-Media/find-it-kodi-video-plugin) | Stable `1.3.1` | Multi-manifest discovery, direct authorised playback, library export, enrichment, and a curated integrations hub |
+| [Find It skin](https://github.com/Find-it-Media/find-it-kodi-skin) | Preview `0.3.1` | A black, cinematic interface with artwork walls, accessibility modes, media views, and first-class Live TV |
+| Find It Repository | Stable `1.1.1` | Kodi 21 update discovery, integrity metadata, and upstream integration auditing |
 | [TVTunes](https://github.com/latts9923/service.tvtunes) | Upstream `2.1.5` | Optional theme audio and video while browsing a compatible local Kodi library |
+| [TheIntroDB](https://github.com/TheIntroDB/kodi-addon) | Upstream `1.8.0` | Optional skip controls for intros, recaps, credits, and previews during compatible playback |
 
 ## Recommended integrations
 
@@ -50,6 +51,10 @@ Find It now exposes an **Integrations** screen and the skin has a dedicated
 - **TVTunes** (`service.tvtunes`) is mirrored byte-for-byte from Latts' Omega
   repository because it is not in Kodi's official feed. Its package, original
   GPL-2.0 licence, provider identity, artwork, and source link are unchanged.
+- **TheIntroDB** (`plugin.video.tidb`) is mirrored byte-for-byte from its own
+  Kodi repository. It requires TMDb or IMDb IDs from the playing item. Its
+  upstream settings enable anonymous usage reporting by default; users can
+  disable that option before playback lookups if they prefer.
 
 The versioned [`integration-catalog.json`](integration-catalog.json) records
 origin and tested Kodi/version data. A weekly audit detects upstream changes;

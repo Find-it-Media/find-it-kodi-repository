@@ -1,0 +1,7 @@
+Find It 1.3.1
+
+- Adds TheIntroDB to the curated Integrations hub.
+- Provides an optional Kodi-native skip button or auto-skip for intros, recaps,
+  credits, and previews when media exposes TMDb or IMDb identifiers.
+- Preserves the exact upstream package and clearly documents its optional API
+  key, metadata requirements, and anonymous usage-reporting opt-out.

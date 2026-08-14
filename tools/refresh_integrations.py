@@ -7,6 +7,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import re
 import subprocess
 import tempfile
 import urllib.request
@@ -30,6 +31,11 @@ def fetch(url: str) -> bytes:
 def parse_index(payload: bytes, addon_id: str) -> ET.Element:
     if payload.startswith(b"\x1f\x8b"):
         payload = gzip.decompress(payload)
+    # Some third-party Kodi indexes concatenate a second XML declaration
+    # inside the outer <addons> document. Kodi accepts these in practice, but
+    # ElementTree does not. Declarations do not affect add-on metadata, so
+    # remove all of them before strict structural and identity validation.
+    payload = re.sub(br"<\?xml[^?]*\?>", b"", payload).strip()
     root = ET.fromstring(payload)
     matches = [addon for addon in root.findall("addon") if addon.get("id") == addon_id]
     if not matches:
@@ -64,7 +70,10 @@ def audit(catalog: dict) -> list[tuple[str, str, str]]:
 
 
 def refresh_mirror(addon_id: str, entry: dict, version: str, matrix: dict, history: dict) -> None:
-    url = f"{entry['package_base'].rstrip('/')}/{addon_id}/{addon_id}-{version}.zip"
+    if entry.get("package_url"):
+        url = entry["package_url"].format(addon_id=addon_id, version=version)
+    else:
+        url = f"{entry['package_base'].rstrip('/')}/{addon_id}/{addon_id}-{version}.zip"
     payload = fetch(url)
     packaged_id, packaged_version, metadata = package_identity(payload)
     if (packaged_id, packaged_version) != (addon_id, version):
@@ -87,7 +96,12 @@ def refresh_mirror(addon_id: str, entry: dict, version: str, matrix: dict, histo
         for kind in ("icon", "fanart"):
             relative = assets.findtext(kind) if assets is not None else ""
             if relative:
-                (destination_dir / Path(relative).name).write_bytes(archive.read(prefix + relative))
+                content = archive.read(prefix + relative)
+                asset_target = destination_dir / relative
+                asset_target.parent.mkdir(parents=True, exist_ok=True)
+                asset_target.write_bytes(content)
+                # Stable root previews remain convenient in repository browsers.
+                (destination_dir / Path(relative).name).write_bytes(content)
         changelog = prefix + "changelog.txt"
         if changelog in archive.namelist():
             (destination_dir / f"changelog-{version}.txt").write_bytes(archive.read(changelog))

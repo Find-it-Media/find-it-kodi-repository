@@ -1,6 +1,0 @@
-Find It Repository 1.1.0
-
-- Added a provenance-aware integration catalogue for IPTV Simple, official
-  Trakt, and TVTunes.
-- Added an exact upstream TVTunes 2.1.5 mirror for Kodi 21.
-- Added weekly upstream-version auditing and reviewed refresh tooling.
