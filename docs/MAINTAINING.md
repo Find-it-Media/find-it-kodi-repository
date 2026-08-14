@@ -1,5 +1,25 @@
 # Maintaining the Find It Kodi repository
 
+## Third-party integrations
+
+`integration-catalog.json` is the authority for optional third-party add-ons.
+Kodi-official add-ons remain in Kodi's platform-aware repository and are never
+copied here. `service.tvtunes` is the sole approved mirror: the updater reads
+Latts' Kodi 21 index, validates the ZIP's add-on ID/version, preserves immutable
+version hashes, and republishes the exact upstream bytes.
+
+Before every Find It repository release, run:
+
+```bash
+python3 tools/refresh_integrations.py --check-upstream
+```
+
+When it reports a new approved version, review upstream changes and then run
+`python3 tools/refresh_integrations.py --refresh`. Inspect the resulting
+package identity, source/licence metadata, catalogue diff, and checksums before
+commit. The weekly workflow is detection-only and never changes published
+packages by itself.
+
 The public repository is a release channel, not the development source for the products it carries. Build and validate each product in its own repository first, publish its GitHub release, and only then copy the exact validated ZIP here.
 
 ## Add a release

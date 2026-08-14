@@ -24,7 +24,7 @@ class RepositoryTests(unittest.TestCase):
 
     def test_every_indexed_addon_has_matching_package(self):
         root = ET.parse(ROOT / "addons.xml").getroot()
-        self.assertEqual(3, len(root.findall("addon")))
+        self.assertEqual(4, len(root.findall("addon")))
         for addon in root.findall("addon"):
             addon_id = addon.get("id")
             version = addon.get("version")
@@ -66,6 +66,20 @@ class RepositoryTests(unittest.TestCase):
             for kind in ("icon", "fanart"):
                 relative = assets.findtext(kind)
                 self.assertTrue((ROOT / addon_id / relative).is_file(), (addon_id, relative))
+
+    def test_integration_catalogue_is_origin_aware(self):
+        catalogue = json.loads((ROOT / "integration-catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(1, catalogue["schema"])
+        integrations = catalogue["integrations"]
+        self.assertEqual(
+            {"pvr.iptvsimple", "script.trakt", "service.tvtunes"},
+            set(integrations),
+        )
+        self.assertEqual("findit_mirror", integrations["service.tvtunes"]["distribution"])
+        for addon_id, entry in integrations.items():
+            self.assertEqual("21", entry["verified_kodi"])
+            self.assertTrue(entry["source"].startswith("https://"), addon_id)
+            self.assertTrue(entry["upstream_index"].startswith("https://"), addon_id)
 
 
 if __name__ == "__main__":
