@@ -1,17 +1,24 @@
 {
   "plugin.video.findit": {
     "channel": "stable",
-    "sha256": "58e81a8e427063496d8006abf984d15102071dd42ce70de1985fcd10462841f2",
+    "sha256": "d9dfda1781e5b8c669728a956a343147337c3ee5a04dd4c2da5ce03246031adb",
     "source": "Find-it-Media/find-it-kodi-video-plugin",
-    "tag": "v1.3.0",
-    "version": "1.3.0"
+    "tag": "v1.3.1",
+    "version": "1.3.1"
+  },
+  "plugin.video.tidb": {
+    "channel": "upstream",
+    "sha256": "1ac2022d9518cb67287f513e47acd941e02dedac589299e9579d4369e875af3d",
+    "source": "https://github.com/TheIntroDB/kodi-addon",
+    "tag": "upstream-1.8.0",
+    "version": "1.8.0"
   },
   "repository.findit": {
     "channel": "stable",
-    "sha256": "607f71ee2a6b077b184fda051a4027321b77323ec460c1528e211d7ca94a7d83",
+    "sha256": "a5039d365c6528f78d534fbb9ecd1432fda95925b6892d923fc3e64aa8b82c1a",
     "source": "Find-it-Media/find-it-kodi-repository",
-    "tag": "v1.1.0",
-    "version": "1.1.0"
+    "tag": "v1.1.1",
+    "version": "1.1.1"
   },
   "service.tvtunes": {
     "channel": "upstream",
@@ -22,9 +29,9 @@
   },
   "skin.findit": {
     "channel": "preview",
-    "sha256": "e9c377f3e1260785ccae21aec6f8bcf522f4d0586c8ac66fc2763c79352e1d44",
+    "sha256": "bf20890cde4a5634318dc7ef7d9def0d3c5ba34f1c33de9081b8352103966477",
     "source": "Find-it-Media/find-it-kodi-skin",
-    "tag": "v0.3.0",
-    "version": "0.3.0"
+    "tag": "v0.3.1",
+    "version": "0.3.1"
   }
 }

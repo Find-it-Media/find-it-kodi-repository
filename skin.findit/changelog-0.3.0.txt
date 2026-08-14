@@ -1,6 +1,0 @@
-Find It Skin 0.3.0
-
-- Adds Live TV as a first-class top navigation destination.
-- Adds remote-first launch cards for channels, guide, recordings, timers, PVR
-  setup, official Trakt, TVTunes, and integration status.
-- Adds Integrations to the settings page with aligned menu and preview panels.

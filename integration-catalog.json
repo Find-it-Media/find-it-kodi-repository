@@ -1,5 +1,15 @@
 {
   "integrations": {
+    "plugin.video.tidb": {
+      "distribution": "findit_mirror",
+      "name": "TheIntroDB",
+      "package_url": "https://theintrodb.github.io/kodi-addon/plugin.video.tidb-{version}.zip",
+      "source": "https://github.com/TheIntroDB/kodi-addon",
+      "upstream_index": "https://raw.githubusercontent.com/TheIntroDB/kodi-addon/main/addons.xml",
+      "upstream_repository": "https://theintrodb.github.io/kodi-addon/repository.tidb.repo-2.0.0.zip",
+      "verified_kodi": "21",
+      "verified_version": "1.8.0"
+    },
     "pvr.iptvsimple": {
       "distribution": "kodi_official",
       "name": "IPTV Simple Client",

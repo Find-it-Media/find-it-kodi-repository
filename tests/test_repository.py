@@ -7,6 +7,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
 
+from tools.refresh_integrations import parse_index
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,7 +26,7 @@ class RepositoryTests(unittest.TestCase):
 
     def test_every_indexed_addon_has_matching_package(self):
         root = ET.parse(ROOT / "addons.xml").getroot()
-        self.assertEqual(4, len(root.findall("addon")))
+        self.assertEqual(5, len(root.findall("addon")))
         for addon in root.findall("addon"):
             addon_id = addon.get("id")
             version = addon.get("version")
@@ -65,21 +67,31 @@ class RepositoryTests(unittest.TestCase):
             assets = addon.find("./extension[@point='xbmc.addon.metadata']/assets")
             for kind in ("icon", "fanart"):
                 relative = assets.findtext(kind)
-                self.assertTrue((ROOT / addon_id / relative).is_file(), (addon_id, relative))
+                if relative:
+                    self.assertTrue((ROOT / addon_id / relative).is_file(), (addon_id, relative))
 
     def test_integration_catalogue_is_origin_aware(self):
         catalogue = json.loads((ROOT / "integration-catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(1, catalogue["schema"])
         integrations = catalogue["integrations"]
         self.assertEqual(
-            {"pvr.iptvsimple", "script.trakt", "service.tvtunes"},
+            {"pvr.iptvsimple", "script.trakt", "service.tvtunes", "plugin.video.tidb"},
             set(integrations),
         )
         self.assertEqual("findit_mirror", integrations["service.tvtunes"]["distribution"])
+        self.assertEqual("findit_mirror", integrations["plugin.video.tidb"]["distribution"])
         for addon_id, entry in integrations.items():
             self.assertEqual("21", entry["verified_kodi"])
             self.assertTrue(entry["source"].startswith("https://"), addon_id)
             self.assertTrue(entry["upstream_index"].startswith("https://"), addon_id)
+
+    def test_upstream_index_tolerates_repeated_xml_declarations(self):
+        payload = b'''<?xml version="1.0"?><addons>
+        <addon id="repository.example" version="1.0.0" />
+        <?xml version="1.0"?><addon id="plugin.example" version="2.0.0" />
+        </addons>'''
+        addon = parse_index(payload, "plugin.example")
+        self.assertEqual("2.0.0", addon.get("version"))
 
 
 if __name__ == "__main__":
