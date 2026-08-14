@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import shutil
 import tempfile
 import zipfile
@@ -94,6 +95,18 @@ def check() -> None:
     for path, content in expected_outputs().items():
         if not path.exists() or path.read_bytes() != content:
             raise SystemExit(f"{path.name} is stale; run tools/build_repository.py")
+    matrix = json.loads((ROOT / "release-matrix.json").read_text(encoding="utf-8"))
+    history = json.loads((ROOT / "release-history.json").read_text(encoding="utf-8"))
+    for addon_id in ADDONS:
+        package = latest_package(addon_id)
+        addon = addon_from_zip(package)
+        version = addon.get("version")
+        sha256 = hashlib.sha256(package.read_bytes()).hexdigest()
+        entry = matrix.get(addon_id, {})
+        if entry.get("version") != version or entry.get("sha256") != sha256:
+            raise SystemExit(f"release-matrix.json disagrees with {package.name}")
+        if history.get(addon_id, {}).get(version) != sha256:
+            raise SystemExit(f"release-history.json does not lock {package.name}")
 
 
 def main() -> None:
@@ -105,4 +118,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

@@ -1,6 +1,0 @@
-Find It 1.2.2
-
-- Replaces the remaining legacy blue/orange icon and fanart.
-- Uses the flat crimson mark and obsidian cinematic hero throughout.
-- Removes unused legacy AI artwork atlas sources.
-

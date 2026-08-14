@@ -1,0 +1,6 @@
+Find It 1.2.5
+
+- Keeps every always-on skin shelf quiet until a manifest is configured.
+- Serializes fresh-profile database migrations across concurrent Kodi widgets.
+- Adds regression coverage for concurrent first-run database opens.
+- Includes the opt-in, bounded metadata enrichment introduced in 1.2.4.

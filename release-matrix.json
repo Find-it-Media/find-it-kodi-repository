@@ -1,0 +1,23 @@
+{
+  "plugin.video.findit": {
+    "channel": "stable",
+    "sha256": "0d235dd945ed8f1137f145ae42db961d9d51b13389863e283c1d43334b1bdeb2",
+    "source": "Find-it-Media/find-it-kodi-video-plugin",
+    "tag": "v1.2.5",
+    "version": "1.2.5"
+  },
+  "repository.findit": {
+    "channel": "stable",
+    "sha256": "5e7050d0a2835fbac8b0a3fbbb57901a95b4fd6735729ab62ef3ca6fa73e6ec7",
+    "source": "Find-it-Media/find-it-kodi-repository",
+    "tag": "v1.0.2",
+    "version": "1.0.2"
+  },
+  "skin.findit": {
+    "channel": "preview",
+    "sha256": "bb52923b30f7cb9f57751ed6cad869ce0b50d15120b1932f7e5e6da8db05729f",
+    "source": "Find-it-Media/find-it-kodi-skin",
+    "tag": "v0.2.5",
+    "version": "0.2.5"
+  }
+}
