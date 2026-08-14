@@ -1,6 +1,0 @@
-Find It Repository 1.1.1
-
-- Added the exact upstream TheIntroDB 1.8.0 package and artwork.
-- Added TheIntroDB to scheduled upstream-version detection and immutable hash
-  history.
-- Published Find It 1.3.1 and skin 0.3.1 for the expanded integration hub.

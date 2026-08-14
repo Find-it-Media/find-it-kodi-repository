@@ -1,0 +1,6 @@
+Find It Skin 0.3.2
+
+- Replaces the Live TV launcher grid with EPG-aware channel rails.
+- Shows recently watched channels first, followed by the complete channel list.
+- Adds channel logos, current-program titles, and live progress to each card.
+- Keeps Guide as the single secondary action; setup and integrations remain in Settings.
